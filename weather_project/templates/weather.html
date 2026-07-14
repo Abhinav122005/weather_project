@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌤 Weather App</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter City Name"
+            required>
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    {% if weather %}
+
+        {% if weather.error %}
+
+            <div class="error">
+                {{ weather.error }}
+            </div>
+
+        {% else %}
+
+            <div class="card">
+
+                <h2>📍 {{ weather.city }}, {{ weather.country }}</h2>
+
+                <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+                    alt="Weather Icon">
+
+                <p>🌡 Temperature: <strong>{{ weather.temperature }} °C</strong></p>
+
+                <p>🤗 Feels Like: <strong>{{ weather.feels_like }} °C</strong></p>
+
+                <p>💧 Humidity: <strong>{{ weather.humidity }}%</strong></p>
+
+                <p>🌬 Wind Speed: <strong>{{ weather.wind }} m/s</strong></p>
+
+                <p>🧭 Pressure: <strong>{{ weather.pressure }} hPa</strong></p>
+
+                <p>☁ Condition: <strong>{{ weather.condition }}</strong></p>
+
+                <p>📝 Description: <strong>{{ weather.description }}</strong></p>
+                
+                
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
